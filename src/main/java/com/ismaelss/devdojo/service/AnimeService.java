@@ -1,6 +1,7 @@
 package com.ismaelss.devdojo.service;
 
 import com.ismaelss.devdojo.domain.Anime;
+import com.ismaelss.devdojo.exceptions.BadRequestException;
 import com.ismaelss.devdojo.mapper.AnimeMapper;
 import com.ismaelss.devdojo.repository.AnimeRepository;
 import com.ismaelss.devdojo.requests.AnimePostRequestBody;
@@ -28,7 +29,7 @@ public class AnimeService {
 
     public Anime findByIdOrThrowBadRequestException(long id) {
         return animeRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Anime not Found"));
+                .orElseThrow(() -> new BadRequestException("Anime not fount"));
     }
 
     public Anime save(AnimePostRequestBody animePostRequestBody) {
