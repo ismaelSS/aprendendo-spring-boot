@@ -29,7 +29,7 @@ public class AnimeService {
 
     public Anime findByIdOrThrowBadRequestException(long id) {
         return animeRepository.findById(id)
-                .orElseThrow(() -> new BadRequestException("Anime not fount"));
+                .orElseThrow(() -> new BadRequestException("Anime not found."));
     }
 
     public Anime save(AnimePostRequestBody animePostRequestBody) {
