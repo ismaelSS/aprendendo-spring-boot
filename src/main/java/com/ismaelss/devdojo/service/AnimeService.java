@@ -6,6 +6,7 @@ import com.ismaelss.devdojo.mapper.AnimeMapper;
 import com.ismaelss.devdojo.repository.AnimeRepository;
 import com.ismaelss.devdojo.requests.AnimePostRequestBody;
 import com.ismaelss.devdojo.requests.AnimePutRequestBody;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -32,6 +33,7 @@ public class AnimeService {
                 .orElseThrow(() -> new BadRequestException("Anime not found."));
     }
 
+    @Transactional
     public Anime save(AnimePostRequestBody animePostRequestBody) {
         return animeRepository.save(AnimeMapper.INSTANCE.toAnime(animePostRequestBody));
     }
