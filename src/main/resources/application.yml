@@ -8,4 +8,4 @@ spring:
       ddl-auto: update
   web:
     error:
-      include-stacktrace: never
+      include-stacktrace: on_param
