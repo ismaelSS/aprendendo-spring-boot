@@ -20,8 +20,7 @@ public class AnimeService {
     private final AnimeRepository animeRepository;
 
     public Page<Anime> listAll(Pageable pageable) {
-        Pageable paginationParams = Pageable.ofSize(3);
-        return animeRepository.findAll(paginationParams);
+        return animeRepository.findAll(pageable);
     }
 
     public List<Anime> findByName(String name){
